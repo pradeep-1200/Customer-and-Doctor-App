@@ -14,9 +14,10 @@ import { useAppointments } from '../../../contexts/AppointmentContext';
 export default function CallEndedScreen() {
   const { id } = useLocalSearchParams();
   const router = useRouter();
-  const { selectedAppointment } = useAppointments();
+  const { getAppointment } = useAppointments();
+  const selectedAppointment = getAppointment(id as string);
 
-  const endReason = 'completed'; // This would come from call data
+  let endReason: string = 'completed'; // This would come from call data
   const callDuration = 356; // in seconds (5:56)
   const amountReceived = 369;
 

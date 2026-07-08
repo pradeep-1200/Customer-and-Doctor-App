@@ -9,7 +9,8 @@ import { useAppointments } from '../../../contexts/AppointmentContext';
 export default function VideoCallScreen() {
   const { id } = useLocalSearchParams();
   const router = useRouter();
-  const { selectedAppointment, updateAppointment } = useAppointments();
+  const { getAppointment, updateAppointment } = useAppointments();
+  const selectedAppointment = getAppointment(id as string);
   const [callStarted, setCallStarted] = useState(false);
 
   useEffect(() => {
